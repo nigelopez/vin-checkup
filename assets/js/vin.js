@@ -223,3 +223,45 @@ export function formatVinForDisplay(vin) {
   if (typeof vin !== 'string' || vin.length !== VIN_LENGTH) return vin || '';
   return `${vin.slice(0, 3)} ${vin.slice(3, 9)} ${vin.slice(9, 11)} ${vin.slice(11)}`;
 }
+
+/* ───────────────────────────── Code 39 barcode ──────────────────────────────
+   The symbology printed on door-jamb VIN labels. Every character is five bars
+   and four spaces; two bars and one space are wide. The bars spell a digit in
+   a 2-of-5 code and the position of the wide space picks one of four rows.   */
+
+const CODE39_ROWS = ['1234567890', 'ABCDEFGHIJ', 'KLMNOPQRST', 'UVWXYZ-. *'];
+const CODE39_WIDE_SPACE = [1, 2, 3, 0];
+const CODE39_BARS = ['10001', '01001', '11000', '00101', '10100', '01100', '00011', '10010', '01010', '00110'];
+
+/** Nine widths for one character: bar, space, bar … bar. 1 = narrow, `wide` = wide. */
+function code39Character(char, wide) {
+  const row = CODE39_ROWS.findIndex((chars) => chars.includes(char));
+  if (row < 0) return null;
+  const bars = CODE39_BARS[CODE39_ROWS[row].indexOf(char)];
+  const widths = [];
+  for (let i = 0; i < 5; i += 1) {
+    widths.push(bars[i] === '1' ? wide : 1);
+    if (i < 4) widths.push(CODE39_WIDE_SPACE[row] === i ? wide : 1);
+  }
+  return widths;
+}
+
+/**
+ * Bars for `text` framed by the start/stop character, as { x, width } in
+ * narrow-bar units, plus the total width. Returns null if a character can't
+ * be encoded.
+ */
+export function code39(text, wide = 3) {
+  const bars = [];
+  let x = 0;
+  for (const char of `*${String(text || '').toUpperCase()}*`) {
+    const widths = code39Character(char, wide);
+    if (!widths) return null;
+    widths.forEach((width, index) => {
+      if (index % 2 === 0) bars.push({ x, width });
+      x += width;
+    });
+    x += 1; // gap between characters
+  }
+  return { bars, width: x - 1 };
+}

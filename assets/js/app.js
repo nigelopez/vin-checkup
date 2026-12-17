@@ -64,9 +64,9 @@ function paintReadout(vin) {
   }
   const chips = [];
   const origin = originFromVin(vin);
-  if (origin) chips.push(`<span class="chip" style="--dot:#8ea6ff"><i></i>${esc(vin.length >= 2 && origin.country ? `Built in ${/^(United|Netherlands|Czech|Philippines)/.test(origin.country) ? 'the ' : ''}${origin.country}` : origin.country || origin.region)}</span>`);
+  if (origin) chips.push(`<span class="chip"><i></i>${esc(vin.length >= 2 && origin.country ? `Built in ${/^(United|Netherlands|Czech|Philippines)/.test(origin.country) ? 'the ' : ''}${origin.country}` : origin.country || origin.region)}</span>`);
   const year = modelYearFromVin(vin);
-  if (year) chips.push(`<span class="chip" style="--dot:#5fe0b7"><i></i>Model year ${year}</span>`);
+  if (year) chips.push(`<span class="chip"><i></i>Model year ${year}</span>`);
   if (vin.length === VIN_LENGTH) {
     const check = validateVin(vin);
     if (check.ok) chips.push(`<span class="chip is-good">${icon('check')}Check digit valid</span>`);

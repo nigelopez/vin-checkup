@@ -6,7 +6,7 @@
  */
 
 import { CONFIG } from './config.js';
-import { $, $$, track } from './ui.js';
+import { $, $$, track, barcodeSvg } from './ui.js';
 
 let vehicle = null;
 const answers = {};
@@ -124,6 +124,7 @@ export function setUpsellVehicle(next) {
   $$('[data-vehicle-your]').forEach((el) => { el.textContent = name ? `your ${name}` : 'your vehicle'; });
   $$('[data-vehicle-short]').forEach((el) => { el.textContent = next.model ? `this ${next.model}` : 'this vehicle'; });
   $$('[data-vin]').forEach((el) => { el.textContent = next.vin; });
+  $$('[data-vin-barcode]').forEach((el) => { el.innerHTML = barcodeSvg(next.vin); });
   $$('[data-nhtsa-vin-link]').forEach((el) => { el.href = `https://www.nhtsa.gov/recalls?vin=${encodeURIComponent(next.vin)}`; });
   refreshQuiz();
   refreshHistory();

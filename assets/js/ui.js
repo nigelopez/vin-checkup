@@ -1,5 +1,7 @@
 /** Small DOM and formatting helpers shared by the page scripts. */
 
+import { code39 } from './vin.js';
+
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -104,4 +106,11 @@ export function scrollToElement(el, offset = 0) {
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - offset;
   window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
+/** The VIN as a Code 39 barcode (the kind on a door-jamb label), scaled to its container. */
+export function barcodeSvg(vin) {
+  const code = code39(vin);
+  if (!code) return '';
+  return `<svg class="barcode" viewBox="0 0 ${code.width} 10" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="VIN barcode, Code 39">${code.bars.map((bar) => `<rect x="${bar.x}" width="${bar.width}" height="10"/>`).join('')}</svg>`;
 }

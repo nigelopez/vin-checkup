@@ -1,8 +1,8 @@
 The fonts in this folder are self-hosted under the SIL Open Font License 1.1
 (https://openfontlicense.org), which permits bundling and redistribution.
 
-  Plus Jakarta Sans  © The Plus Jakarta Sans Project Authors  (github.com/tokotype/PlusJakartaSans)
-  Inter              © The Inter Project Authors              (github.com/rsms/inter)
-  JetBrains Mono     © The JetBrains Mono Project Authors     (github.com/JetBrains/JetBrainsMono)
+  Archivo        © The Archivo Project Authors  (github.com/Omnibus-Type/Archivo)
+  IBM Plex Mono  © IBM Corp.                    (github.com/IBM/plex)
 
-Files are the variable "latin" subsets published by Fontsource (fontsource.org).
+Files are the "latin" subsets published by Fontsource (fontsource.org). Archivo
+is the variable build with both weight and width axes.

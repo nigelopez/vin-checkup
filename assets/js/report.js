@@ -4,7 +4,7 @@
  * All NHTSA text is escaped with esc() before it reaches innerHTML.
  */
 
-import { esc, icon, formatNumber, formatDate, countOf, plural, sentenceCase, readable } from './ui.js';
+import { esc, icon, formatNumber, formatDate, countOf, plural, sentenceCase, readable, barcodeSvg } from './ui.js';
 import { formatVinForDisplay } from './vin.js';
 import { formatPlant, nhtsaLinks, fetchRatingVariant } from './nhtsa.js';
 import { buildSpecs, coverFacts, vehicleSubtitle, prettyCaps } from './specs.js';
@@ -80,7 +80,7 @@ export function renderCover(cover, vehicle) {
   const today = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date());
 
   cover.innerHTML = `
-    <div class="wrap cover-inner">
+    <div class="wrap cover-inner cover-inner--vehicle">
       <div class="cover-main">
         <div class="cover-kicker">
           ${vehicle.status === 'limited'
@@ -88,13 +88,14 @@ export function renderCover(cover, vehicle) {
             : `<span class="badge badge--good">${icon('check')}VIN decoded</span>`}
           <span>Free VIN report · NHTSA data as of ${esc(today)}</span>
         </div>
-        <h2 id="report-title" tabindex="-1">${esc(vehicle.title)}</h2>
+        <h2 id="report-title" tabindex="-1"${vehicle.title.length > 22 ? ' class="is-long"' : ''}>${esc(vehicle.title)}</h2>
         ${subtitle.length ? `<p class="cover-sub">${subtitle.map((part) => `<span>${esc(part)}</span>`).join('')}</p>` : ''}
         <div class="cover-vin">
           <span class="cover-vin-label">VIN</span>
           <span class="cover-vin-value mono" translate="no">${esc(formatVinForDisplay(vehicle.vin))}</span>
           <button class="cover-vin-btn" type="button" data-copy-vin aria-label="Copy VIN">${icon('copy')}<span>Copy</span></button>
           <button class="cover-vin-btn" type="button" data-copy-link aria-label="Copy a link to this report">${icon('link')}<span>Share</span></button>
+          ${barcodeSvg(vehicle.vin)}
         </div>
         ${plant || maker ? `<ul class="cover-meta">
           ${plant ? `<li>${icon('pin')}<span>Built in <strong>${esc(plant)}</strong></span></li>` : ''}
@@ -507,11 +508,11 @@ function ratingBody(rating, vehicle) {
     ${features.length ? `<ul class="rating-features">${features.map(([label, value]) => `<li>${icon(/standard/i.test(value) ? 'check-circle' : 'info')}<span>${esc(label)}</span><em>${esc(value)}</em></li>`).join('')}</ul>` : ''}`;
 }
 
-/** NHTSA's shorthand for tested versions, spelled out: "4 DR RWD" → "4-door RWD", "PU/CC" → "Crew Cab Pickup". */
+/** NHTSA's shorthand for tested versions, spelled out: "4 DR RWD" → "4-door RWD" (non-breaking hyphen), "PU/CC" → "Crew Cab Pickup". */
 function variantLabel(description) {
   return String(description || '')
-    .replace(/\b(\d)[ -]DR\b\.?/gi, '$1-door')
-    .replace(/\b(\d) HB\b/g, '$1-door Hatchback')
+    .replace(/\b(\d)[ -]DR\b\.?/gi, '$1\u2011door')
+    .replace(/\b(\d) HB\b/g, '$1\u2011door Hatchback')
     .replace(/\bw\/SAB\b/gi, 'with side airbags')
     .replace(/\bPU\/CC\b/g, 'Crew Cab Pickup')
     .replace(/\bPU\/EC\b/g, 'Extended Cab Pickup')
