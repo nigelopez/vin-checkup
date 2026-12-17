@@ -1,0 +1,5 @@
+# STAGING BUILD — keep the preview out of search engines.
+# At go-live: replace with "User-agent: *\nAllow: /" and add a Sitemap line,
+# and remove the <meta name="robots"> tag from index.html.
+User-agent: *
+Disallow: /

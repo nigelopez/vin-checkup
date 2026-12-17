@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | VIN Checkup</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:grid;place-items:center;padding:24px;background:#071228;color:#fff;font:16px/1.6 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background-image:radial-gradient(900px 520px at 78% -8%,rgba(31,75,255,.5),transparent 62%),radial-gradient(620px 420px at 20% 110%,rgba(240,180,41,.12),transparent 70%)}
+  main{max-width:520px;text-align:center}
+  .code{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+    font:600 13px/1 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffd266}
+  h1{margin:22px 0 10px;font:800 clamp(30px,6vw,44px)/1.08 "Plus Jakarta Sans",Inter,"Segoe UI",sans-serif;letter-spacing:-.035em}
+  p{margin:0;color:rgba(255,255,255,.72)}
+  a{display:inline-flex;align-items:center;margin-top:28px;min-height:52px;padding:0 26px;border-radius:14px;
+    background:linear-gradient(180deg,#ffd266,#f0b429);color:#0c1b3a;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -8px rgba(240,180,41,.6)}
+  a:hover{filter:brightness(1.05)}
+  a:focus-visible{outline:3px solid #8ea6ff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <span class="code">ERROR 404</span>
+  <h1>This page took a wrong turn</h1>
+  <p>The address doesn’t match anything here. The free VIN check is one click away.</p>
+  <a id="home" href="/">Check a VIN</a>
+</main>
+<script>
+  // On a GitHub Pages project site the tool lives under /<repo>/, not at the domain root.
+  if (location.hostname.endsWith('.github.io')) {
+    var first = location.pathname.split('/')[1];
+    if (first) document.getElementById('home').href = '/' + first + '/';
+  }
+</script>
+</body>
+</html>

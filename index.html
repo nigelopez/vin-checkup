@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free VIN Check — Specs, Recalls &amp; Complaints from NHTSA | VIN Checkup</title>
+<meta name="description" content="Free US VIN check. Enter a 17-character VIN to see factory specs, safety recalls, owner complaints and crash-test ratings, live from official NHTSA data. No sign-up.">
+<!-- STAGING: keeps the preview build out of search engines. Remove this line (and robots.txt) at go-live. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071228">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free VIN Check — Specs, Recalls &amp; Complaints from NHTSA">
+<meta property="og:description" content="Enter a 17-character VIN to see factory specs, safety recalls, owner complaints and crash-test ratings, live from official NHTSA data.">
+<meta property="og:image" content="assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://vpic.nhtsa.dot.gov" crossorigin>
+<link rel="preconnect" href="https://api.nhtsa.gov" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/report.css">
+<link rel="stylesheet" href="assets/css/upsell.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="modulepreload" href="assets/js/app.js">
+</head>
+<body data-state="idle">
+<a class="skip-link" href="#vin-input">Skip to VIN search</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.7-3.7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16 9.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6 2.6 20h18.8L12 3.6z"/><path d="M12 10v4.6M12 17.3v.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.7v.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.9c0 4.6 3 8 7.5 9.7 4.5-1.7 7.5-5.1 7.5-9.7V5.6L12 2.8z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.9c0 4.6 3 8 7.5 9.7 4.5-1.7 7.5-5.1 7.5-9.7V5.6L12 2.8z"/><path d="m8.7 12 2.3 2.3 4.3-4.6"/></symbol>
+    <symbol id="i-shield-x" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.9c0 4.6 3 8 7.5 9.7 4.5-1.7 7.5-5.1 7.5-9.7V5.6L12 2.8z"/><path d="m9.6 9.4 4.8 4.8M14.4 9.4l-4.8 4.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16.5v-3.3c0-.9.6-1.6 1.4-1.8l2.1-.5 1.9-3.4A2.4 2.4 0 0 1 10.5 6.3h4.2c.9 0 1.7.5 2.1 1.200l2 3.400 1.300.300c.800.200 1.400 1 1.400 1.800v3.500"/><path d="M9.500 16.500h5"/><circle cx="7" cy="16.500" r="2.100"/><circle cx="17" cy="16.500" r="2.100"/><path d="M6.800 10.800h10.900"/></symbol>
+    <symbol id="i-cars" viewBox="0 0 24 24"><path d="M2.500 18v-2.500c0-.700.500-1.300 1.100-1.400l1.600-.400 1.500-2.600c.300-.600 1-1 1.700-1h3.200c.700 0 1.300.400 1.700 1l1.500 2.600 1 .200c.700.200 1.200.800 1.200 1.500V18"/><circle cx="5.700" cy="18" r="1.700"/><circle cx="13.300" cy="18" r="1.700"/><path d="M7.400 18h4.200"/><path d="M11 6.500l.700-1.200c.300-.600 1-1 1.700-1h3.200c.700 0 1.300.400 1.700 1l1.500 2.600 1 .200c.700.200 1.200.800 1.200 1.500v2.900h-2.500"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.500 12 4l8 6.500V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19v-8.500z"/><path d="M9.500 20.500v-6h5v6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4"/><path d="m11 12.500 8.500-8.500M16 7l2.500 2.500M13.500 9.500l2 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.800 2.850 5.800 6.400.930-4.630 4.500 1.100 6.370L12 17.400l-5.720 3 1.100-6.370L2.750 9.530l6.400-.930L12 2.800z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.500 0 6-2.500 6-5.800 0-2.200-1.100-3.900-2.500-5.500C14.400 8.400 13.600 7 13.500 5c-2.500 1.500-4.200 3.900-4.200 6.400 0 .500.100 1 .200 1.500-.800-.500-1.400-1.200-1.700-2.100C6.600 12.100 6 13.600 6 15.200 6 18.500 8.500 21 12 21z"/></symbol>
+    <symbol id="i-impact" viewBox="0 0 24 24"><path d="m12 2.500 1.800 5.200 4.900-2.400-2.400 4.900 5.200 1.800-5.200 1.800 2.400 4.900-4.900-2.400-1.800 5.200-1.800-5.200-4.900 2.400 2.400-4.900L2.500 12l5.200-1.800-2.400-4.900 4.900 2.400L12 2.500z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.500"/><path d="M5 20.500c.600-3.800 3.300-6 7-6s6.400 2.200 7 6"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.500 17.500a8.500 8.500 0 1 1 15 0"/><path d="m12 14 3.500-4.500"/><circle cx="12" cy="14.500" r="1.300"/></symbol>
+    <symbol id="i-gearbox" viewBox="0 0 24 24"><path d="M6 6.500v11M12 6.500v11M18 6.500V12H6"/><circle cx="6" cy="5" r="1.500"/><circle cx="12" cy="5" r="1.500"/><circle cx="18" cy="5" r="1.500"/><circle cx="6" cy="19" r="1.500"/><circle cx="12" cy="19" r="1.500"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14"/><path d="M3.500 20h12M7.500 9h4"/><path d="M14 11.500h1.500A1.500 1.500 0 0 1 17 13v3a1.500 1.500 0 0 0 3 0V9.500L17.500 7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.500h6L10.500 21 19 10.500h-6L13 3z"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3.500" y="4" width="4" height="6" rx="1.500"/><rect x="16.500" y="4" width="4" height="6" rx="1.500"/><rect x="3.500" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/><path d="M7.500 7h9M7.500 17h9M12 7v10"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3.500 20.500V10l5 3.300V10l5 3.300V6.500h4.500l1 14"/><path d="M2.500 20.500h19M7 16.500h1M11.500 16.500h1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.500-5.600 6.500-11a6.500 6.500 0 1 0-13 0c0 5.400 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.400"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.500h7L18.500 8v11a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 19V5A1.500 1.500 0 0 1 7 3.500z"/><path d="M14 3.500V8h4.500M8.500 12.500h7M8.500 16h5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4h13A1.500 1.500 0 0 1 20 5.500v9a1.500 1.500 0 0 1-1.500 1.500H10l-4.500 4v-4A1.500 1.500 0 0 1 4 14.500v-9z"/><path d="M8 8.500h8M8 12h5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4.500 9.500a11 11 0 0 1 15 0M7.500 13a6.500 6.500 0 0 1 9 0"/><circle cx="12" cy="17" r="1.300"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.700 5.700 12.600 12.600"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.500 9.500 12 4l8.500 5.500M5.500 10v7.500M10 10v7.500M14 10v7.500M18.500 10v7.500M3.500 20.500h17"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.300 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.500 3 8l9 4.500L21 8l-9-4.500z"/><path d="m3 12.500 9 4.500 9-4.500M3 17l9 4.500 9-4.500"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3.500 1.900 4.900 4.900 1.900-4.900 1.900L12 17.100l-1.900-4.900-4.900-1.900 4.900-1.900L12 3.500z"/><path d="M19 15.500v4M17 17.500h4"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><path d="M3.500 17.500 7 8.500c.400-1 1.300-1.500 2.300-1.500h7.200c1.400 0 2.500 1.100 2.500 2.500v8"/><path d="M2.500 17.500h19M8 13h6"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500V5A1.500 1.500 0 0 1 7.500 3.500h9A1.500 1.500 0 0 1 18 5v15.500M4 20.500h16"/><path d="M14.500 12v1.500"/><rect x="8.500" y="6" width="3.500" height="5" rx=".800"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 14.500h4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8.500V4h10v4.500M7 17H5.500A1.500 1.500 0 0 1 4 15.500v-5A1.500 1.500 0 0 1 5.500 9h13a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500H17"/><rect x="7" y="14" width="10" height="6" rx="1"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand" href="./" aria-label="VIN Checkup home">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f74ff"/><stop offset="1" stop-color="#1636d6"/></linearGradient></defs>
+        <rect width="36" height="36" rx="10" fill="url(#bm)"/>
+        <path d="M9.500 17.500l5.500 5.500 11.500-12" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="9" y="27" width="18" height="2.600" rx="1.300" fill="#ffd266"/>
+      </svg>
+      <span>VIN Checkup</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#included">What’s included</a>
+      <a href="#vin-anatomy">How to read a VIN</a>
+      <a href="#find-vin">Find your VIN</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="header-pill"><i></i>100% free · No sign-up</span>
+  </div>
+</header>
+
+<main>
+  <!-- ═════════════ Hero / search ═════════════ -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"><span class="hero-beam"></span></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="hero-chip"><b>Free</b>US VIN check · Official NHTSA data</span>
+        <h1>Free VIN check, <em>straight from the source.</em></h1>
+        <p class="hero-lede">Enter any 17-character VIN to see the vehicle’s <strong>factory specs, safety recalls, owner complaints</strong> and <strong>crash-test ratings</strong> — pulled live from the U.S. Department of Transportation. No sign-up.</p>
+      </div>
+
+      <form class="vin-form" id="vin-form" novalidate autocomplete="off">
+        <label class="sr-only" for="vin-input">Vehicle Identification Number (VIN), 17 characters</label>
+        <div class="vin-input-row">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="vin-input" id="vin-input" name="vin" type="text" inputmode="text" enterkeyhint="search"
+                 placeholder="Enter 17-character VIN" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                 aria-describedby="vin-readout vin-error" aria-invalid="false">
+          <span class="vin-count" id="vin-count" aria-hidden="true">0/17</span>
+          <button class="btn btn--gold vin-submit" type="submit">
+            <span>Check VIN</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="vin-strip-wrap">
+          <div class="vin-strip" id="vin-strip" aria-hidden="true"></div>
+          <div class="vin-readout" id="vin-readout" aria-live="polite"></div>
+        </div>
+        <div class="vin-error" id="vin-error" role="alert" hidden></div>
+      </form>
+
+      <div class="hero-assist">
+        <div class="samples">
+          <span class="samples-label">Try a sample:</span>
+          <span id="sample-list" class="samples"></span>
+        </div>
+        <button class="link-btn" type="button" data-open-dialog="find-vin-dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Where do I find my VIN?
+        </button>
+      </div>
+
+      <ul class="hero-trust">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>Official NHTSA data, checked live</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>No sign-up, email or card</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Runs in your browser</li>
+      </ul>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="wrap" style="padding-block:32px"><p><strong>This VIN check needs JavaScript.</strong> Lookups run in your browser against NHTSA’s public data, so please enable JavaScript and reload.</p></div>
+  </noscript>
+
+  <!-- ═════════════ Report (filled in by assets/js/report.js) ═════════════ -->
+  <section class="report" id="report" hidden aria-labelledby="report-title">
+    <div class="report-cover" id="report-cover"></div>
+
+    <nav class="report-nav" id="report-nav" aria-label="Report sections" hidden></nav>
+
+    <div class="wrap report-layout" id="report-layout" hidden>
+      <div class="report-main">
+        <section class="r-section" id="r-glance" aria-label="At a glance"></section>
+
+        <!-- Phone-only shortcut to the insurance block further down -->
+        <a class="rail-teaser" href="#insurance" id="rail-teaser">
+          <span class="rail-teaser-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <span><strong>Insuring <span data-vehicle-short>this vehicle</span>?</strong><small>Compare insurance quotes in about 2 minutes</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+
+        <section class="r-section" id="r-specs" aria-labelledby="r-specs-h"></section>
+        <section class="r-section" id="r-recalls" aria-labelledby="r-recalls-h"></section>
+        <section class="r-section" id="r-complaints" aria-labelledby="r-complaints-h"></section>
+        <section class="r-section" id="r-ratings" aria-labelledby="r-ratings-h"></section>
+        <p class="report-source" id="report-source"></p>
+      </div>
+
+      <!-- ─── Monetization slot 1: paid history report (affiliate) ───
+           Sits directly below the free results. The button's destination is
+           CONFIG.historyReport.url in assets/js/config.js. -->
+      <section class="history" id="history" aria-labelledby="history-h" data-affiliate-slot="history-report">
+        <div class="history-copy">
+          <span class="history-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Full history report<b class="history-soon" id="history-soon">Coming soon</b></span>
+          <h2 id="history-h">The free check covers the model. The full report covers <em>this exact car.</em></h2>
+          <p>Specs, recalls and complaints describe every <span data-vehicle>vehicle like this one</span>. What happened to this particular VIN — who financed it, whether an insurer wrote it off — lives in title, lender and insurance records.</p>
+        </div>
+        <div class="history-card">
+          <div class="history-vin">
+            <span>Report for VIN</span>
+            <strong class="mono" data-vin>—</strong>
+          </div>
+          <ul class="history-list" aria-label="What the full report adds">
+            <li><span class="history-ico"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><strong>Title history</strong><span>Salvage, rebuilt, flood and lemon brands</span></div><svg class="icon history-lock" aria-hidden="true"><use href="#i-lock"/></svg></li>
+            <li><span class="history-ico"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span><div><strong>Lien records</strong><span>Whether a lender still has a claim</span></div><svg class="icon history-lock" aria-hidden="true"><use href="#i-lock"/></svg></li>
+            <li><span class="history-ico"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><div><strong>Salvage &amp; total loss</strong><span>Insurance write-offs and auction records</span></div><svg class="icon history-lock" aria-hidden="true"><use href="#i-lock"/></svg></li>
+          </ul>
+        </div>
+        <div class="history-action">
+          <a class="btn btn--gold btn--lg" id="history-cta" href="#" data-affiliate-link="history-report">
+            <span id="history-cta-label">Get the full history report</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="history-note" id="history-note">Paid report from a third-party provider. We may earn a commission if you buy through this link.</p>
+        </div>
+        <div class="history-free">
+          <span class="history-free-label">Free in the meantime</span>
+          <a href="https://www.nicb.org/vincheck" target="_blank" rel="noopener" id="nicb-link">
+            <strong>NICB VINCheck</strong><span>theft &amp; total-loss check</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+          <button class="link-btn history-copyvin" type="button" data-copy-vin><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy VIN</button>
+        </div>
+      </section>
+
+      <!-- ─── Monetization slot 2: auto insurance comparison quiz (main upsell) ───
+           Same option-card ("q-tile") pattern as the Top Rating List auto insurance
+           quiz. Destination and field names: CONFIG.insuranceQuiz in assets/js/config.js. -->
+      <aside class="report-rail" id="report-rail" aria-label="Insurance and further checks">
+        <section class="quiz" id="insurance" aria-labelledby="quiz-h" data-upsell-slot="insurance-quiz">
+          <div class="quiz-head">
+            <span class="quiz-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>Auto insurance</span>
+            <h2 id="quiz-h">Compare insurance quotes for <span data-vehicle-your>your vehicle</span></h2>
+            <p>The same car can cost very different amounts to insure. Answer a few quick questions and see matched quotes.</p>
+          </div>
+
+          <a class="btn btn--primary btn--lg btn--block quiz-cta" id="quiz-cta" href="#" target="_blank" rel="noopener">
+            <span>Compare Insurance Quotes</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="quiz-meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>About 2 minutes</span><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free, no obligation</span></p>
+
+          <div class="quiz-quick" id="quiz-quick">
+            <div class="quiz-quick-head">
+              <span>Get a head start</span>
+              <span class="quiz-progress" id="quiz-progress" aria-live="polite">Optional · 0 of 3</span>
+            </div>
+
+            <fieldset class="q-group" data-question="insured">
+              <legend>Are you currently insured?</legend>
+              <div class="q-tiles">
+                <button class="q-tile" type="button" aria-pressed="false" data-value="yes"><span class="q-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span>Insured</span></button>
+                <button class="q-tile" type="button" aria-pressed="false" data-value="no"><span class="q-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-x"/></svg></span><span>Not insured</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-group" data-question="homeowner">
+              <legend>Do you own or rent your home?</legend>
+              <div class="q-tiles">
+                <button class="q-tile" type="button" aria-pressed="false" data-value="yes"><span class="q-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span>Homeowner</span></button>
+                <button class="q-tile" type="button" aria-pressed="false" data-value="no"><span class="q-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span><span>Renter</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-group" data-question="secondVehicle">
+              <legend>How many vehicles to insure?</legend>
+              <div class="q-tiles">
+                <button class="q-tile" type="button" aria-pressed="false" data-value="no"><span class="q-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg></span><span>One vehicle</span></button>
+                <button class="q-tile" type="button" aria-pressed="false" data-value="yes"><span class="q-tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-cars"/></svg></span><span>Multiple vehicles</span></button>
+              </div>
+            </fieldset>
+          </div>
+
+          <p class="quiz-foot" id="quiz-foot">Continues on our insurance comparison quiz. Your vehicle details are sent along.</p>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═════════════ What's included ═════════════ -->
+  <section class="section" id="included">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">What’s included</span>
+        <h2>Everything a VIN can tell you, for free</h2>
+        <p>Four official datasets, queried live every time you search. No account, no email, no card.</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-card--wide">
+          <div class="bento-copy">
+            <span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>Factory specifications</h3>
+            <p>Year, make, model, trim, engine, transmission, drivetrain, body style and the plant that built it — decoded from the VIN itself.</p>
+            <span class="bento-source">Source: NHTSA vPIC</span>
+          </div>
+          <div class="bento-art bento-art--specs" aria-hidden="true">
+            <div class="mini-spec"><span>Engine</span><b>2.0L I4 Turbo</b></div>
+            <div class="mini-spec"><span>Drivetrain</span><b>All-wheel drive</b></div>
+            <div class="mini-spec"><span>Body</span><b>SUV · 5 doors</b></div>
+            <div class="mini-spec"><span>Built in</span><b>Marysville, Ohio</b></div>
+            <i class="mini-tag">Example</i>
+          </div>
+        </article>
+        <article class="bento-card">
+          <span class="bento-icon bento-icon--warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <h3>Safety recalls</h3>
+          <p>Every recall campaign NHTSA has issued for the vehicle’s year, make and model — the defect, the risk and the free dealer remedy.</p>
+          <span class="bento-source">Source: NHTSA Recalls</span>
+        </article>
+        <article class="bento-card">
+          <span class="bento-icon bento-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
+          <h3>Owner complaints</h3>
+          <p>What other owners reported to the federal government: which parts fail, and how often a crash, fire or injury was involved.</p>
+          <span class="bento-source">Source: NHTSA Office of Defects Investigation</span>
+        </article>
+        <article class="bento-card bento-card--wide bento-card--dark">
+          <div class="bento-copy">
+            <span class="bento-icon bento-icon--gold"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <h3>Crash-test ratings</h3>
+            <p>Government 5-Star Safety Ratings for frontal, side and rollover crashes, matched to the closest tested version of the vehicle.</p>
+            <span class="bento-source">Source: NHTSA New Car Assessment Program</span>
+          </div>
+          <div class="bento-art bento-art--stars" aria-hidden="true">
+            <div class="mini-stars">
+              <svg class="icon icon--fill"><use href="#i-star"/></svg><svg class="icon icon--fill"><use href="#i-star"/></svg><svg class="icon icon--fill"><use href="#i-star"/></svg><svg class="icon icon--fill"><use href="#i-star"/></svg><svg class="icon icon--fill"><use href="#i-star"/></svg>
+            </div>
+            <div class="mini-rows"><span>Frontal</span><i></i><span>Side</span><i></i><span>Rollover</span><i></i></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ VIN anatomy ═════════════ -->
+  <section class="section section--paper" id="vin-anatomy">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">How to read a VIN</span>
+        <h2>17 characters, six pieces of information</h2>
+        <p>A VIN isn’t random. Each position has a job — tap a group to see what it says about this 2003 Honda Accord.</p>
+      </div>
+      <div class="anatomy" id="anatomy">
+        <div class="anatomy-vin" role="tablist" aria-label="Parts of a VIN">
+          <button class="anatomy-seg is-active" role="tab" aria-selected="true" aria-controls="anatomy-panel" data-seg="wmi" id="tab-wmi"><span class="anatomy-chars">1HG</span><span class="anatomy-pos">1–3</span></button>
+          <button class="anatomy-seg" role="tab" aria-selected="false" aria-controls="anatomy-panel" data-seg="vds" id="tab-vds" tabindex="-1"><span class="anatomy-chars">CM826</span><span class="anatomy-pos">4–8</span></button>
+          <button class="anatomy-seg" role="tab" aria-selected="false" aria-controls="anatomy-panel" data-seg="check" id="tab-check" tabindex="-1"><span class="anatomy-chars">3</span><span class="anatomy-pos">9</span></button>
+          <button class="anatomy-seg" role="tab" aria-selected="false" aria-controls="anatomy-panel" data-seg="year" id="tab-year" tabindex="-1"><span class="anatomy-chars">3</span><span class="anatomy-pos">10</span></button>
+          <button class="anatomy-seg" role="tab" aria-selected="false" aria-controls="anatomy-panel" data-seg="plant" id="tab-plant" tabindex="-1"><span class="anatomy-chars">A</span><span class="anatomy-pos">11</span></button>
+          <button class="anatomy-seg" role="tab" aria-selected="false" aria-controls="anatomy-panel" data-seg="serial" id="tab-serial" tabindex="-1"><span class="anatomy-chars">004352</span><span class="anatomy-pos">12–17</span></button>
+        </div>
+        <div class="anatomy-panel" id="anatomy-panel" role="tabpanel" aria-labelledby="tab-wmi" tabindex="0">
+          <span class="anatomy-kicker" id="anatomy-kicker">Positions 1–3 · World Manufacturer Identifier</span>
+          <h3 id="anatomy-title">Who built it, and where</h3>
+          <p id="anatomy-text">The first character is the country — 1, 4 and 5 are the United States — and the next two identify the manufacturer. <b>1HG</b> is Honda, built in the USA.</p>
+          <span class="anatomy-value" id="anatomy-value">Honda · United States</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ Where to find the VIN ═════════════ -->
+  <section class="section" id="find-vin">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Find your VIN</span>
+        <h2>Four places to look</h2>
+        <p>The VIN is always the same 17 characters wherever it’s printed. If two places disagree, treat that as a red flag.</p>
+      </div>
+      <ol class="spots">
+        <li class="spot"><span class="spot-num">01</span><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span><h3>Driver’s side dashboard</h3><p>Stand outside and look through the windshield at the corner where the dash meets the glass.</p></li>
+        <li class="spot"><span class="spot-num">02</span><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg></span><h3>Driver’s door jamb</h3><p>Open the door and check the sticker or plate on the pillar where the door latches.</p></li>
+        <li class="spot"><span class="spot-num">03</span><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Title &amp; registration</h3><p>Printed on the vehicle title, the registration card and any loan or lease paperwork.</p></li>
+        <li class="spot"><span class="spot-num">04</span><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><h3>Insurance card</h3><p>Listed on your insurance ID card and on the policy’s declarations page.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═════════════ Free vs full ═════════════ -->
+  <section class="section section--paper" id="free-vs-full">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Free check vs. full history</span>
+        <h2>What’s free, and what a paid report adds</h2>
+        <p>We keep the two apart so you always know what you’re looking at.</p>
+      </div>
+      <div class="versus">
+        <article class="versus-card">
+          <header><span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free, right now</span><h3>VIN check</h3><p>What NHTSA knows about the model and how it was built.</p></header>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Factory specs</strong><span>Decoded from the VIN</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Safety recalls</strong><span>For the year, make and model</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Owner complaints</strong><span>Filed with the federal government</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><strong>Crash-test ratings</strong><span>NHTSA 5-Star program</span></div></li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#top" data-focus-search>Check a VIN free<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+        </article>
+        <article class="versus-card versus-card--dark">
+          <header><span class="badge badge--dark"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Paid · coming soon</span><h3>Full history report</h3><p>What happened to one specific car after it left the factory.</p></header>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Title history</strong><span>Salvage, rebuilt, flood and lemon brands</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Lien records</strong><span>Outstanding lender claims</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Salvage &amp; total loss</strong><span>Insurance write-offs and auctions</span></div></li>
+          </ul>
+          <p class="versus-note">Start with the free check — the full report is offered from your results once it launches.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ FAQ ═════════════ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered plainly</h2>
+        <p>Short answers about what this check does and doesn’t tell you.</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>What is a VIN?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>A Vehicle Identification Number is the unique 17-character code given to every car, truck and motorcycle sold in the United States since the 1981 model year. No two vehicles share one, which is why it’s used on titles, registrations, insurance policies and recall notices.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this VIN check really free?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Specs, recalls, complaints and crash-test ratings come from public U.S. government databases. We don’t charge for them and you don’t need an account. A paid full history report — title, lien and salvage records — will be offered separately and is always optional.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where does the data come from?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Directly from the National Highway Traffic Safety Administration (NHTSA), part of the U.S. Department of Transportation: its vPIC VIN decoder, recalls database, consumer complaints database and 5-Star Safety Ratings. Your browser queries them live, so you see what NHTSA has on file at that moment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>If a recall is listed, does this car have an open recall?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Not necessarily. We list every recall issued for the vehicle’s year, make and model. Whether the repair was already completed on one particular car is tracked by its manufacturer, so each report links to NHTSA’s free lookup for that exact VIN to confirm.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which vehicles can I look up?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Vehicles built for the U.S. market from model year 1981 onward, which use the standard 17-character VIN. Older vehicles, and most vehicles built for other markets, use different numbering and can’t be decoded here.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What isn’t in the free report?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Anything about one specific car’s past: title brands, liens, salvage or total-loss records, accidents, odometer readings and previous owners. Those records are held by state DMVs, lenders and insurers rather than NHTSA. For a free theft and total-loss check you can also use <a href="https://www.nicb.org/vincheck" target="_blank" rel="noopener">NICB VINCheck</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does my VIN show an error?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Every US VIN has a check digit in position 9 that is calculated from the other sixteen characters. If one character is mistyped, the math no longer works. Re-check characters that look alike — 5 and S, 8 and B, 2 and Z, 0 and D — and remember a VIN never contains the letters I, O or Q.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you store the VINs I look up?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>No. This tool has no accounts and no database. The lookup runs in your browser, and the VIN is sent to NHTSA only to fetch the data you see.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ Closing call to action ═════════════ -->
+  <section class="closer">
+    <div class="wrap closer-inner">
+      <div>
+        <h2>Have a VIN in front of you?</h2>
+        <p>It takes a few seconds, and it’s free.</p>
+      </div>
+      <a class="btn btn--gold btn--lg" href="#top" data-focus-search>Check a VIN<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="url(#bm)"/><path d="M9.500 17.500l5.500 5.500 11.500-12" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="27" width="18" height="2.600" rx="1.300" fill="#ffd266"/></svg>
+          <span>VIN Checkup</span>
+        </a>
+        <p>A free VIN check for US-market vehicles, built on official NHTSA data and run entirely in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h3>This tool</h3>
+        <ul>
+          <li><a href="#included">What’s included</a></li>
+          <li><a href="#vin-anatomy">How to read a VIN</a></li>
+          <li><a href="#find-vin">Where to find your VIN</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Official sources</h3>
+        <ul>
+          <li><a href="https://vpic.nhtsa.dot.gov/" target="_blank" rel="noopener">NHTSA vPIC decoder<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">NHTSA recalls<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="https://www.nhtsa.gov/ratings" target="_blank" rel="noopener">NHTSA 5-Star ratings<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="https://www.nicb.org/vincheck" target="_blank" rel="noopener">NICB VINCheck<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>VIN Checkup is an independent tool. It is not affiliated with, endorsed by or operated by NHTSA, the U.S. Department of Transportation, NICB or any vehicle manufacturer. Vehicle data is supplied by NHTSA as-is and may be incomplete or out of date. Recalls and complaints are listed by model year, make and model and do not confirm the condition or repair status of any individual vehicle. Always verify with the seller, the manufacturer and official records before you buy.</p>
+      <p>© <span id="year">2026</span> VIN Checkup. For US-market vehicles, model year 1981 and newer.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Where to find the VIN -->
+<dialog class="modal" id="find-vin-dialog" aria-labelledby="find-vin-dialog-h">
+  <div class="modal-head">
+    <h2 id="find-vin-dialog-h">Where to find your VIN</h2>
+    <button class="modal-close" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <p>It’s the same 17 characters in every place. Letters I, O and Q are never used.</p>
+    <ul class="modal-spots">
+      <li><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span><div><strong>Driver’s side dashboard</strong><span>Visible through the windshield from outside, low in the corner.</span></div></li>
+      <li><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg></span><div><strong>Driver’s door jamb</strong><span>On the sticker or plate where the door latches.</span></div></li>
+      <li><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><strong>Title &amp; registration</strong><span>Printed on the title, registration card and loan paperwork.</span></div></li>
+      <li><span class="spot-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><div><strong>Insurance card</strong><span>On your insurance ID card and policy documents.</span></div></li>
+    </ul>
+  </div>
+</dialog>
+
+<!-- Shown when the history-report affiliate link has not been plugged in yet -->
+<dialog class="modal" id="history-dialog" aria-labelledby="history-dialog-h">
+  <div class="modal-head">
+    <h2 id="history-dialog-h">Full history reports are coming soon</h2>
+    <button class="modal-close" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <p>We’re finalizing the provider for paid title, lien and salvage reports. Until then, two free official checks cover part of the same ground for <strong class="mono" data-vin>this VIN</strong>:</p>
+    <ul class="modal-links">
+      <li><a href="https://www.nicb.org/vincheck" target="_blank" rel="noopener"><span><strong>NICB VINCheck</strong><small>Unrecovered theft and insurance total-loss records</small></span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+      <li><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener" data-nhtsa-vin-link><span><strong>NHTSA recall lookup by VIN</strong><small>Unrepaired recalls on this exact vehicle</small></span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+    </ul>
+    <button class="btn btn--secondary btn--block" type="button" data-copy-vin><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy VIN</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
