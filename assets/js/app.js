@@ -324,6 +324,11 @@ function initSearch() {
       return;
     }
     if (event.target.closest('[data-copy-link]') && current?.vin) {
+      // Phones get the native share sheet; everywhere else the link is copied.
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: document.title, url: window.location.href }).catch(() => { /* dismissed */ });
+        return;
+      }
       copyText(window.location.href).then((ok) => toast(ok ? 'Link to this report copied' : 'Couldn’t copy the link'));
       return;
     }
@@ -350,10 +355,19 @@ function initSearch() {
 function initReportNav() {
   const ids = ['r-glance', 'r-specs', 'r-recalls', 'r-complaints', 'r-ratings', 'history', 'insurance'];
   const visible = new Map();
+  let lastActive = null;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0));
     const top = ids.find((id) => (visible.get(id) || 0) > 0);
     $$('a', nav).forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${top}`));
+    if (top === lastActive) return;
+    lastActive = top;
+    // On narrow screens the nav scrolls sideways: keep the current section's tab in view.
+    const link = nav.querySelector('a.is-active');
+    const list = nav.querySelector('ul');
+    if (!link || !list || list.scrollWidth <= list.clientWidth) return;
+    const left = list.scrollLeft + link.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - link.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, { rootMargin: '-110px 0px -55% 0px', threshold: [0, 0.01] });
   ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
 }

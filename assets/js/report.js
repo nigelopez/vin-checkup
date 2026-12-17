@@ -122,8 +122,10 @@ export function renderNav(nav, counts = {}) {
     ['insurance', 'Insurance', undefined, 'shield-check'],
   ];
   const active = nav.querySelector('a.is-active')?.getAttribute('href');
+  const scrolled = nav.querySelector('ul')?.scrollLeft || 0;
   nav.innerHTML = `<div class="wrap"><ul>${items.map(([id, label, count, ico]) => `
     <li><a href="#${id}"${active === `#${id}` ? ' class="is-active"' : ''}>${ico ? icon(ico) : ''}${esc(label)}${count !== undefined && count !== null ? `<b>${esc(formatNumber(count))}</b>` : ''}</a></li>`).join('')}</ul></div>`;
+  if (scrolled) nav.querySelector('ul').scrollLeft = scrolled;
 }
 
 /* ───────────────────────────────── At a glance ──────────────────────────────── */
