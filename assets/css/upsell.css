@@ -2,9 +2,9 @@
    Monetization slots.
    1. .history — paid history report banner (affiliate), directly below the
       free results. The one solid-yellow block in the report.
-   2. .quiz    — auto insurance comparison block. The option cards (.q-tile)
-      keep the pattern of the Top Rating List auto insurance quiz: icon + label
-      tiles, two per question, filled when chosen (aria-pressed="true").
+   2. .quiz    — auto insurance comparison block on the report. Its option
+      tiles (.q-tile) are icon + label, filled when chosen
+      (aria-pressed="true"); the full quote form reuses them (quote.css).
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── 1. History report banner ──────────────────────────────────────────── */

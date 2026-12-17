@@ -336,12 +336,14 @@ function initSearch() {
     const opener = event.target.closest('[data-open-dialog]');
     if (opener) { $(`#${opener.dataset.openDialog}`)?.showModal(); return; }
     if (event.target.closest('[data-close-dialog]')) { event.target.closest('dialog')?.close(); return; }
-    // Click on the backdrop closes a dialog.
-    if (event.target instanceof HTMLDialogElement && event.target.open) event.target.close();
+    // Click on the backdrop closes a small dialog (the page-sized quote form has no backdrop).
+    if (event.target instanceof HTMLDialogElement && event.target.open && event.target.matches('.modal')) event.target.close();
   });
 
   window.addEventListener('popstate', () => {
     const vin = new URLSearchParams(window.location.search).get('vin');
+    // Same report (an in-page anchor, or the quote form closing): nothing to redraw.
+    if (vin && current?.vin === vin && document.body.dataset.state === 'report') return;
     if (vin && validateVin(normalizeVin(vin).vin).ok) run(normalizeVin(vin).vin, { push: false, focus: false });
     else { resetToLanding(); input.value = ''; onInput(); }
   });

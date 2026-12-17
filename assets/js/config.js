@@ -28,16 +28,32 @@ export const CONFIG = {
 
   /**
    * SLOT 2 — auto insurance comparison quiz (main upsell).
-   * The quick answers and the decoded vehicle are appended to `url` as query
-   * parameters named after the quiz's own fields (insured, homeowner,
-   * secondVehicle, vehicleYear, vehicleMake, vehicleModel), followed by
-   * `params`. The quiz already records landing-page parameters with each lead.
+   * The quiz runs on this page (assets/js/quote.js). Year, make and model come
+   * from the decoded VIN and are not asked again. When the visitor confirms, each
+   * offer below is shown with its link filled in from their answers.
+   *
+   * `urlTemplate` placeholders are the form's answer keys:
+   *   {zipcode} {email} {firstname} {lastname} {address} {city} {state} {phone}
+   *   {dobMonth} {dobDay} {dobYear} {gender} {insured} {currentInsurer} {homeowner}
+   *   {incidents} {married} {vehicles} {military} {secondVehicle}
+   *   {vehicleYear} {vehicleMake} {vehicleModel} {vin}
+   * plus {clkid} (the visitor's click ID: the `clkid` they landed with, else a
+   * fresh one) and any other parameter of the landing URL, e.g. {utm_source}.
+   * The first enabled offer is the top match.
    */
   insuranceQuiz: {
-    url: 'https://topratinglist.com/auto-insurance-quiz/',
-    params: { utm_source: 'vin-checkup', utm_medium: 'referral', utm_campaign: 'vin-report' },
-    sendVehicle: true,
-    sendVin: false,
-    newTab: true,
+    offers: [
+      {
+        id: 'smarterauto',
+        name: 'SmarterAuto',
+        logoUrl: 'assets/img/offers/smarterauto.webp',
+        blurb: 'Compare quotes from 90+ insurance partners for free, in as little as 2 minutes.',
+        ctaLabel: 'See my rates',
+        urlTemplate: 'https://www.yrxtrk.com/aff_c?offer_id=22199&aff_id=2454&aff_click_id={clkid}&email={email}&firstname={firstname}&lastname={lastname}&address={address}&dds_city={city}&state={state}&zipcode={zipcode}&dobmonth={dobMonth}&dobday={dobDay}&dobyear={dobYear}&gender={gender}&phone={phone}',
+        enabled: true,
+      },
+    ],
+    /** Shown above the final button. {brand} is replaced with the site name above. */
+    consentText: 'By clicking the button I agree to be contacted by {brand} and its insurance partners at the email and phone number provided, including by automated calls or texts, about auto insurance offers. Consent is not a condition of purchase.',
   },
 };

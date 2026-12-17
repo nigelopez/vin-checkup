@@ -1,0 +1,8 @@
+Data sets used by the insurance quote form (assets/js/quote.js).
+
+  quiz-vehicles.json    Makes and models by model year, 1996 onwards.
+                        Source: NHTSA vPIC (public domain).
+  quiz-validation.json  Existing 5-digit ZIP codes, ZIP prefix → state, and
+                        assigned US area codes.
+                        Sources: GeoNames postal codes, CC BY 4.0 (geonames.org);
+                        area codes from libphonenumber (Apache 2.0).

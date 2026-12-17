@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/report.css">
 <link rel="stylesheet" href="assets/css/upsell.css">
+<link rel="stylesheet" href="assets/css/quote.css">
 <link rel="stylesheet" href="assets/css/sections.css">
 <link rel="modulepreload" href="assets/js/app.js">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"VIN Checkup","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free US VIN check: factory specs, safety recalls, owner complaints and crash-test ratings from official NHTSA data.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a VIN?","acceptedAnswer":{"@type":"Answer","text":"A Vehicle Identification Number is the unique 17-character code given to every car, truck and motorcycle sold in the United States since the 1981 model year. No two vehicles share one, which is why it’s used on titles, registrations, insurance policies and recall notices."}},{"@type":"Question","name":"Is this VIN check really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Specs, recalls, complaints and crash-test ratings come from public U.S. government databases. We don’t charge for them and you don’t need an account. A paid full history report — title, lien and salvage records — will be offered separately and is always optional."}},{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from the National Highway Traffic Safety Administration (NHTSA), part of the U.S. Department of Transportation: its vPIC VIN decoder, recalls database, consumer complaints database and 5-Star Safety Ratings. Your browser queries them live, so you see what NHTSA has on file at that moment."}},{"@type":"Question","name":"If a recall is listed, does this car have an open recall?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. We list every recall issued for the vehicle’s year, make and model. Whether the repair was already completed on one particular car is tracked by its manufacturer, so each report links to NHTSA’s free lookup for that exact VIN to confirm."}},{"@type":"Question","name":"Which vehicles can I look up?","acceptedAnswer":{"@type":"Answer","text":"Vehicles built for the U.S. market from model year 1981 onward, which use the standard 17-character VIN. Older vehicles, and most vehicles built for other markets, use different numbering and can’t be decoded here."}},{"@type":"Question","name":"What isn’t in the free report?","acceptedAnswer":{"@type":"Answer","text":"Anything about one specific car’s past: title brands, liens, salvage or total-loss records, accidents, odometer readings and previous owners. Those records are held by state DMVs, lenders and insurers rather than NHTSA. For a free theft and total-loss check you can also use NICB VINCheck."}},{"@type":"Question","name":"Why does my VIN show an error?","acceptedAnswer":{"@type":"Answer","text":"Every US VIN has a check digit in position 9 that is calculated from the other sixteen characters. If one character is mistyped, the math no longer works. Re-check characters that look alike — 5 and S, 8 and B, 2 and Z, 0 and D — and remember a VIN never contains the letters I, O or Q."}},{"@type":"Question","name":"Do you store the VINs I look up?","acceptedAnswer":{"@type":"Answer","text":"No. This tool has no accounts and no database. The lookup runs in your browser, and the VIN is sent to NHTSA only to fetch the data you see."}}]}]}</script>
@@ -219,8 +220,9 @@
       </section>
 
       <!-- ─── Monetization slot 2: auto insurance comparison quiz (main upsell) ───
-           Same option-card ("q-tile") pattern as the Top Rating List auto insurance
-           quiz. Destination and field names: CONFIG.insuranceQuiz in assets/js/config.js. -->
+           The button opens the full quote form (the dialog at the end of this page).
+           The three questions underneath give it a head start. The partner link the
+           form ends on: CONFIG.insuranceQuiz in assets/js/config.js. -->
       <aside class="report-rail" id="report-rail" aria-label="Insurance and further checks">
         <section class="quiz" id="insurance" aria-labelledby="quiz-h" data-upsell-slot="insurance-quiz">
           <div class="quiz-head">
@@ -229,10 +231,10 @@
             <p>The same car can cost very different amounts to insure. Answer a few quick questions and see matched quotes.</p>
           </div>
 
-          <a class="btn btn--gold btn--lg btn--block quiz-cta" id="quiz-cta" href="#" target="_blank" rel="noopener">
-            <span>Compare Insurance Quotes</span>
+          <button class="btn btn--gold btn--lg btn--block quiz-cta" id="quiz-cta" type="button" aria-haspopup="dialog">
+            <span id="quiz-cta-label">Compare Insurance Quotes</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
+          </button>
           <p class="quiz-meta"><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>About 2 minutes</span><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free, no obligation</span></p>
 
           <div class="quiz-quick" id="quiz-quick">
@@ -266,7 +268,7 @@
             </fieldset>
           </div>
 
-          <p class="quiz-foot" id="quiz-foot">Continues on our insurance comparison quiz. Your vehicle details are sent along.</p>
+          <p class="quiz-foot" id="quiz-foot">Opens the quote form on this page.</p>
         </section>
       </aside>
     </div>
@@ -508,6 +510,35 @@
       <li><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener" data-nhtsa-vin-link><span><strong>NHTSA recall lookup by VIN</strong><small>Unrepaired recalls on this exact vehicle</small></span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
     </ul>
     <button class="btn btn--secondary btn--block" type="button" data-copy-vin><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy VIN</button>
+  </div>
+</dialog>
+
+<!-- Auto insurance quote form: the full quiz, opened from the insurance block on
+     the report. Its screens are drawn by assets/js/quote.js. -->
+<dialog class="quote" id="quote-dialog" aria-labelledby="quote-name">
+  <div class="quote-bar">
+    <div class="quote-bar-inner">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect class="bm-bg" width="36" height="36"/><path class="bm-check" d="M9 18.5l6 6L27.5 11"/></svg>
+      <span class="quote-name" id="quote-name">Insurance quote</span>
+      <span class="quote-progress-text" id="quote-progress-text" aria-live="polite"></span>
+      <button class="quote-close" type="button" data-close-dialog aria-label="Close the quote form"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="quote-progress" aria-hidden="true"><i id="quote-progress-bar"></i></div>
+  </div>
+  <div class="quote-body">
+    <section class="quote-for" id="quote-for" aria-label="Vehicle being quoted"></section>
+    <div class="quote-main">
+      <div class="quote-stage" id="quote-stage"></div>
+      <ul class="quote-trust">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free, no obligation to buy</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Edit any answer before you confirm</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Nothing is sent until you open your match</li>
+      </ul>
+    </div>
+    <section class="quote-answers" id="quote-answers" aria-labelledby="quote-answers-h" hidden>
+      <h3 id="quote-answers-h"><span>Your answers</span><b id="quote-answers-count">0</b></h3>
+      <ul id="quote-summary"></ul>
+    </section>
   </div>
 </dialog>
 
