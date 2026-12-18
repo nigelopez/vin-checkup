@@ -1,6 +1,6 @@
 /**
- * Everything a non-developer is likely to change lives here:
- * the two monetization destinations and the sample VINs.
+ * Everything a non-developer is likely to change lives here: the sample VINs,
+ * the plate-search relay address and the two monetization destinations.
  */
 export const CONFIG = {
   brand: 'VIN Checkup',
@@ -11,6 +11,23 @@ export const CONFIG = {
     { vin: '2HKRW2H87KH600001', label: '2019 Honda CR-V' },
     { vin: '1FTFW1ET9DFC10312', label: '2013 Ford F-150' },
   ],
+
+  /**
+   * SEARCH BY LICENSE PLATE (optional second tab on the search box).
+   * A plate and its state are turned into a VIN by a paid provider (CarAPI.dev),
+   * then the normal free VIN check runs. The provider's key must stay on a server,
+   * so the page talks to a small relay you host: see plate-api/README.md in the
+   * source repository. NEVER put the provider key in this file.
+   *
+   *   endpoint     full address of the hosted relay, e.g. 'https://plates.example.com/plate'.
+   *                Leave empty to switch the feature off: the tab is then not shown.
+   *   devEndpoint  used only when the site runs on localhost, where `npm start`
+   *                serves the relay itself.
+   */
+  plateLookup: {
+    endpoint: 'https://vin-plate-api.secured-services.workers.dev/plate',
+    devEndpoint: 'api/plate',
+  },
 
   /**
    * SLOT 1 — paid history report (affiliate).

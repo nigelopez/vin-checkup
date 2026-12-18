@@ -59,6 +59,8 @@
 .cover-meta li { display: inline-flex; align-items: center; gap: 8px; }
 .cover-meta .icon { width: 14px; height: 14px; }
 .cover-meta strong { color: #fff; font-weight: 500; }
+/* How the VIN was found, when the search started from a license plate */
+.cover-meta-plate { flex: 1 0 100%; }
 
 .cover-notes { display: grid; gap: 8px; margin-top: 18px; }
 .cover-notes li { display: flex; gap: 10px; padding: 10px 14px; border-left: 4px solid var(--yellow); background: #1d1f1b; color: var(--on-ink-2); font-size: 14.5px; line-height: 1.5; }

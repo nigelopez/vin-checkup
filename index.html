@@ -105,7 +105,7 @@
       <div class="hero-copy">
         <span class="hero-chip"><b>Free</b>US VIN check · Official NHTSA data</span>
         <h1>Free VIN check, <em>straight from the source.</em></h1>
-        <button class="hero-plate" type="button" data-sample="1HGCM82633A004352" aria-label="Sample VIN 1HGCM82633A004352, a 2003 Honda Accord. Run this check.">
+        <button class="hero-plate" type="button" data-sample="1HGCM82633A004352">
           <span class="hero-plate-top"><b>Specimen</b><span>2003 Honda Accord</span></span>
           <span class="hero-plate-vin mono" translate="no">1HG CM8263 3A 004352</span>
           <svg class="barcode" viewBox="0 0 303 10" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" width="1" height="10"/><rect x="4" width="1" height="10"/><rect x="6" width="3" height="10"/><rect x="10" width="3" height="10"/><rect x="14" width="1" height="10"/><rect x="16" width="3" height="10"/><rect x="20" width="1" height="10"/><rect x="24" width="1" height="10"/><rect x="26" width="1" height="10"/><rect x="28" width="3" height="10"/><rect x="32" width="3" height="10"/><rect x="36" width="1" height="10"/><rect x="38" width="1" height="10"/><rect x="42" width="3" height="10"/><rect x="46" width="1" height="10"/><rect x="48" width="1" height="10"/><rect x="50" width="1" height="10"/><rect x="52" width="1" height="10"/><rect x="56" width="3" height="10"/><rect x="60" width="3" height="10"/><rect x="64" width="3" height="10"/><rect x="68" width="3" height="10"/><rect x="72" width="1" height="10"/><rect x="76" width="1" height="10"/><rect x="78" width="1" height="10"/><rect x="80" width="3" height="10"/><rect x="84" width="3" height="10"/><rect x="88" width="1" height="10"/><rect x="90" width="1" height="10"/><rect x="94" width="1" height="10"/><rect x="96" width="3" height="10"/><rect x="100" width="1" height="10"/><rect x="104" width="1" height="10"/><rect x="106" width="3" height="10"/><rect x="110" width="1" height="10"/><rect x="112" width="1" height="10"/><rect x="114" width="3" height="10"/><rect x="120" width="1" height="10"/><rect x="122" width="1" height="10"/><rect x="124" width="3" height="10"/><rect x="128" width="1" height="10"/><rect x="130" width="3" height="10"/><rect x="136" width="3" height="10"/><rect x="140" width="1" height="10"/><rect x="142" width="1" height="10"/><rect x="144" width="3" height="10"/><rect x="148" width="3" height="10"/><rect x="154" width="1" height="10"/><rect x="156" width="1" height="10"/><rect x="158" width="1" height="10"/><rect x="160" width="3" height="10"/><rect x="164" width="3" height="10"/><rect x="170" width="1" height="10"/><rect x="172" width="1" height="10"/><rect x="174" width="1" height="10"/><rect x="176" width="3" height="10"/><rect x="180" width="1" height="10"/><rect x="182" width="1" height="10"/><rect x="186" width="1" height="10"/><rect x="188" width="3" height="10"/><rect x="192" width="1" height="10"/><rect x="194" width="1" height="10"/><rect x="198" width="3" height="10"/><rect x="202" width="3" height="10"/><rect x="206" width="1" height="10"/><rect x="208" width="1" height="10"/><rect x="210" width="1" height="10"/><rect x="214" width="3" height="10"/><rect x="218" width="3" height="10"/><rect x="222" width="1" height="10"/><rect x="224" width="1" height="10"/><rect x="226" width="1" height="10"/><rect x="230" width="3" height="10"/><rect x="234" width="1" height="10"/><rect x="236" width="3" height="10"/><rect x="240" width="3" height="10"/><rect x="244" width="3" height="10"/><rect x="250" width="1" height="10"/><rect x="252" width="1" height="10"/><rect x="254" width="1" height="10"/><rect x="256" width="3" height="10"/><rect x="260" width="1" height="10"/><rect x="264" width="3" height="10"/><rect x="268" width="1" height="10"/><rect x="270" width="1" height="10"/><rect x="272" width="1" height="10"/><rect x="274" width="3" height="10"/><rect x="280" width="1" height="10"/><rect x="282" width="1" height="10"/><rect x="284" width="3" height="10"/><rect x="288" width="1" height="10"/><rect x="292" width="1" height="10"/><rect x="294" width="3" height="10"/><rect x="298" width="3" height="10"/><rect x="302" width="1" height="10"/></svg>
@@ -114,6 +114,16 @@
         <p class="hero-lede">Enter any 17-character VIN to see the vehicle’s <strong>factory specs, safety recalls, owner complaints</strong> and <strong>crash-test ratings</strong> — pulled live from the U.S. Department of Transportation. No sign-up.</p>
       </div>
 
+      <!-- Search. VIN is the main way in. "Search by plate" is a second tab that stays
+           closed until it is clicked, and is only shown when a plate relay is set
+           (assets/js/config.js → plateLookup). -->
+      <div class="search" id="search" data-tab="vin">
+      <div class="search-tabs" id="search-tabs" role="tablist" aria-label="Search by" hidden>
+        <button class="search-tab is-active" id="tab-vin" type="button" role="tab" aria-selected="true" aria-controls="panel-vin" data-tab="vin">Search by VIN</button>
+        <button class="search-tab" id="tab-plate" type="button" role="tab" aria-selected="false" aria-controls="panel-plate" data-tab="plate" tabindex="-1">Search by plate</button>
+      </div>
+
+      <div class="search-panel" id="panel-vin">
       <form class="vin-form" id="vin-form" novalidate autocomplete="off">
         <label class="sr-only" for="vin-input">Vehicle Identification Number (VIN), 17 characters</label>
         <div class="vin-input-row">
@@ -134,6 +144,40 @@
         </div>
         <div class="vin-error" id="vin-error" role="alert" hidden></div>
       </form>
+      </div>
+
+      <div class="search-panel" id="panel-plate" hidden>
+      <form class="vin-form plate-form" id="plate-form" novalidate autocomplete="off">
+        <div class="vin-input-row">
+          <label class="sr-only" for="plate-input">License plate number</label>
+          <input class="vin-input plate-input" id="plate-input" name="plate" type="text" inputmode="text" enterkeyhint="search"
+                 placeholder="Plate number" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                 aria-describedby="plate-status plate-error" aria-invalid="false">
+          <label class="plate-state" for="plate-state">
+            <span>State</span>
+            <select id="plate-state" name="state" aria-describedby="plate-error" aria-invalid="false"><option value="">Select state</option></select>
+          </label>
+          <button class="btn btn--gold vin-submit" type="submit">
+            <span>Check plate</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="vin-error" id="plate-error" role="alert" hidden></div>
+        <div class="plate-band">
+          <div class="plate-tag is-empty" id="plate-tag" aria-hidden="true">
+            <span class="plate-tag-state" id="plate-tag-state">State</span>
+            <span class="plate-tag-number" id="plate-tag-number" translate="no"></span>
+            <span class="plate-tag-foot">Plate to VIN</span>
+          </div>
+          <div class="plate-info">
+            <div class="vin-readout" id="plate-status" aria-live="polite"></div>
+            <p class="plate-note">We find the VIN registered to this plate, then run the same free check. Your plate and state go to our plate-data provider for that one step. Vehicle details only, never who owns it.</p>
+          </div>
+        </div>
+      </form>
+      </div>
+      </div>
 
       <div class="hero-assist">
         <div class="samples">
@@ -427,6 +471,10 @@
         <details class="faq-item">
           <summary>Do you store the VINs I look up?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <p>No. This tool has no accounts and no database. The lookup runs in your browser, and the VIN is sent to NHTSA only to fetch the data you see.</p>
+        </details>
+        <details class="faq-item" data-plate-only hidden>
+          <summary>Can I search by license plate?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Choose “Search by plate” above the search box, then enter the plate number and the state that issued it. We send those two things to a commercial plate-data provider, which returns the VIN on record, and the same free check then runs on that VIN. The match may be kept for up to 24 hours so a repeat search is quick. A plate search only ever returns vehicle details, never the owner’s name or address. Plates get reissued, so always check the VIN we show against the one on the vehicle.</p>
         </details>
       </div>
     </div>

@@ -2,6 +2,7 @@
  * Page controller: the search box and its live 17-cell strip, the lookup
  * pipeline (validate → decode → recalls / complaints / ratings in parallel),
  * URL sync (?vin=…) and the small interactive pieces of the landing page.
+ * Search by plate (plate.js) ends in the same pipeline: it finds the VIN first.
  */
 
 import { CONFIG } from './config.js';
@@ -9,6 +10,7 @@ import { VIN_LENGTH, VIN_SEGMENTS, normalizeVin, validateVin, describeSlots, mod
 import { decodeVin, fetchRecalls, fetchComplaints, fetchSafetyRatings } from './nhtsa.js';
 import * as report from './report.js';
 import { initUpsells, setUpsellVehicle } from './quiz.js';
+import { initPlate, showSearchTab, cancelPlateSearch } from './plate.js';
 import { $, $$, esc, icon, toast, copyText, track, scrollToElement, prefersReducedMotion } from './ui.js';
 
 const form = $('#vin-form');
@@ -25,7 +27,7 @@ const layout = $('#report-layout');
 const MAX_TYPED = 20; // room to show a "too long" message instead of silently cutting a pasted VIN
 const DEFAULT_TITLE = document.title;
 
-let current = null; // { vin, controller, vehicle }
+let current = null; // { vin, controller, vehicle, plate } — plate is set when the VIN came from a plate search
 const cache = new Map(); // vin → { vehicle, recalls, complaints, ratings }
 
 /* ───────────────────────────── The 17-cell strip ────────────────────────────── */
@@ -158,7 +160,7 @@ const navCounts = (data) => ({
 });
 
 function showReport(vehicle, data) {
-  report.renderCover(cover, vehicle);
+  report.renderCover(cover, vehicle, { plate: current?.plate });
   report.renderNav(nav, navCounts(data));
   report.renderGlance($('#r-glance'), vehicle, data);
   report.renderSpecs($('#r-specs'), vehicle);
@@ -180,15 +182,17 @@ function revealReport(focus) {
     const heading = $('#report-title');
     // Move keyboard and screen-reader focus to the result without a second scroll jump.
     heading?.focus({ preventScroll: true });
-    const top = $('#vin-form').getBoundingClientRect().top + window.scrollY - 16;
+    const top = $('#search').getBoundingClientRect().top + window.scrollY - 16;
     window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 }
 
-async function run(vin, { push = true, focus = true } = {}) {
+async function run(vin, { push = true, focus = true, plate = null } = {}) {
   current?.controller.abort();
   const controller = new AbortController();
-  const lookup = { vin, controller, vehicle: null };
+  const lookup = { vin, controller, vehicle: null, plate };
+  // A VIN typed, picked or opened from a link takes over from the plate tab.
+  if (!plate) { cancelPlateSearch(); showSearchTab('vin'); }
   current = lookup;
   const { signal } = controller;
   const stale = () => current !== lookup;
@@ -301,6 +305,9 @@ function initSearch() {
   input.addEventListener('blur', () => { setTimeout(() => { if (!form.contains(document.activeElement)) form.classList.remove('is-editing'); }, 150); });
   form.addEventListener('submit', (event) => { event.preventDefault(); submit(input.value); });
 
+  // Search by plate: finds the VIN, then hands over to the same lookup.
+  initPlate({ onVin: ({ vin, plate, state }) => run(vin, { plate: { plate, state } }) });
+
   $('#sample-list').innerHTML = CONFIG.sampleVins.map((sample) => `
     <button class="sample" type="button" data-sample="${esc(sample.vin)}">${icon('car')}${esc(sample.label)}</button>`).join('');
 
@@ -308,11 +315,12 @@ function initSearch() {
     const sample = event.target.closest('[data-sample]');
     if (sample) { submit(sample.dataset.sample); return; }
 
-    if (event.target.closest('[data-retry]') && current) { run(current.vin, { push: false }); return; }
+    if (event.target.closest('[data-retry]') && current) { run(current.vin, { push: false, plate: current.plate }); return; }
 
     if (event.target.closest('[data-edit-vin], [data-focus-search]')) {
       event.preventDefault();
       scrollToElement($('#top'), 0);
+      showSearchTab('vin');
       input.focus({ preventScroll: true });
       input.select();
       return;

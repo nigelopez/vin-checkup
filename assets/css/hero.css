@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Hero: the headline, the VIN field and its live 17-box strip.
+   Hero: the headline, the search tabs, the VIN field and its live 17-box strip,
+   and the plate field that opens from the second tab.
    The field is drawn like a form entry: a ruled box, a black "VIN" tab, one
    numbered box per character underneath.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -29,8 +30,19 @@
 .hero-plate:hover .hero-plate-go { color: var(--yellow); text-decoration-color: var(--yellow); }
 .hero-plate:hover .hero-plate-go .icon { transform: translateX(3px); }
 
+/* ── Search: two index tabs over one field ─────────────────────────────── */
+/* VIN is the main way in. "Search by plate" is a second tab whose field stays
+   shut until it is clicked. The tabs are hidden when plate search is off. */
+.search { margin-top: clamp(26px, 3.2vw, 40px); }
+/* Above the field, so the field's focus ring runs behind the tabs, not through them */
+.search-tabs { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 6px; }
+.search-tab { padding: 12px 16px 11px; border: 2px solid var(--ink); border-bottom: 0; background: var(--bg); color: var(--ink); font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background var(--dur), color var(--dur); }
+.search-tab:hover { background: var(--yellow); }
+.search-tab.is-active { background: var(--ink); color: #fff; }
+.search-tab:focus-visible { outline-offset: 3px; }
+
 /* ── The field ─────────────────────────────────────────────────────────── */
-.vin-form { position: relative; margin-top: clamp(26px, 3.2vw, 40px); background: var(--sheet); border: 2px solid var(--ink); }
+.vin-form { position: relative; background: var(--sheet); border: 2px solid var(--ink); }
 .vin-form:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
 .vin-form.has-error { border-color: var(--red); }
 .vin-form.has-error:focus-within { outline-color: var(--red); }
@@ -91,6 +103,39 @@
 .vin-readout .chip.is-bad { color: var(--red); font-weight: 600; }
 .vin-readout .chip .icon { width: 13px; height: 13px; stroke-width: 2.8; }
 
+/* ── The plate field ───────────────────────────────────────────────────── */
+/* Same ruled box as the VIN field: a black "PLATE" tab, the number, then the
+   issuing state as its own form cell. */
+.plate-form .vin-input-row::before { content: "PLATE"; }
+.plate-state { flex: none; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: clamp(170px, 19vw, 230px); padding: 0 16px; border-left: 2px solid var(--ink); cursor: pointer; }
+.plate-state > span { color: var(--muted); font: 500 10.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.plate-state select {
+  width: 100%; padding: 2px 22px 2px 0; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23121311' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right center / 12px 8px;
+  color: var(--ink); font: 600 17px/1.25 var(--font-body); text-overflow: ellipsis; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.plate-state select.is-empty { color: var(--muted); font-weight: 400; }
+.plate-state select option { color: var(--ink); font-weight: 400; }
+.plate-state select:focus-visible { outline: none; }
+/* The select has no ring of its own; its whole cell takes one instead */
+.plate-state:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
+.plate-form .vin-submit[aria-disabled="true"] { opacity: 1; cursor: progress; }
+
+.plate-band { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 30px); padding: 16px; border-top: 1px solid var(--line-strong); background: #faf9f6; }
+/* A drawn plate that fills in as you type: the plate tab's answer to the 17 boxes */
+.plate-tag { position: relative; flex: none; display: grid; justify-items: center; gap: 6px; width: 196px; padding: 10px 14px 9px; border: 2px solid var(--ink); background: var(--sheet); }
+.plate-tag::before, .plate-tag::after { content: ""; position: absolute; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
+.plate-tag::before { left: 9px; }
+.plate-tag::after { right: 9px; }
+.plate-tag-state { max-width: 150px; overflow: hidden; color: var(--ink); font: 600 9.5px/1.1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; text-overflow: ellipsis; white-space: nowrap; }
+.plate-tag-number { color: var(--ink); font: 800 32px/1 var(--font-display); letter-spacing: .05em; white-space: nowrap; transition: color var(--dur); }
+.plate-tag-number { font-stretch: 68%; }
+/* Until a plate is typed the drawing shows a ghost example (decoration, not content) */
+.plate-tag.is-empty .plate-tag-number::before { content: "ABC1234"; color: var(--line); }
+.plate-tag-foot { color: var(--muted); font: 400 8.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.plate-info { display: grid; gap: 9px; min-width: 0; }
+.plate-info .vin-readout { min-height: 0; margin-top: 0; }
+.plate-note { max-width: 70ch; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
 /* ── Inline validation message ─────────────────────────────────────────── */
 .vin-error { display: flex; gap: 12px; scroll-margin-bottom: 24px; padding: 14px 16px 15px; border-top: 2px solid var(--red); background: var(--red-soft); color: var(--ink-2); }
 .vin-error > .icon { margin-top: 1px; color: var(--red); }
@@ -121,7 +166,16 @@ body:not([data-state="idle"]) .hero-trust,
 body:not([data-state="idle"]) .hero-assist .samples-label { display: none; }
 /* The heading stays in the document outline; only its visual presentation goes */
 body:not([data-state="idle"]) .hero-copy h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-body:not([data-state="idle"]) .vin-form { margin-top: 0; }
+body:not([data-state="idle"]) .search { margin-top: 0; }
+body:not([data-state="idle"]) .search-tab { padding: 9px 12px 8px; font-size: 11.5px; }
+/* The plate form folds down to its one row, and opens again while it is in use */
+body:not([data-state="idle"]) .plate-band { display: none; }
+body:not([data-state="idle"]) .plate-form.is-busy .plate-band,
+body:not([data-state="idle"]) .plate-form:focus-within .plate-band { display: flex; }
+body:not([data-state="idle"]) .plate-tag { display: none; }
+/* Sample VINs belong to the VIN tab */
+.search[data-tab="plate"] ~ .hero-assist .samples { display: none; }
+.search[data-tab="plate"] ~ .hero-assist { justify-content: flex-end; }
 body:not([data-state="idle"]) .vin-input-row { min-height: 62px; }
 body:not([data-state="idle"]) .vin-input { font-size: clamp(18px, 2.1vw, 24px); }
 body:not([data-state="idle"]) .vin-strip-wrap { display: none; }
@@ -141,6 +195,13 @@ body:not([data-state="idle"]) .hero-assist { margin-top: 12px; }
   .vin-input { height: 58px; padding: 0 12px; font-size: 18px; letter-spacing: .07em; }
   .vin-count { margin-right: 12px; }
   .vin-submit { flex: 1 0 100%; min-height: 54px; border-width: 2px 0 0; }
+  .search-tab { flex: 1 1 0; padding: 15px 8px 14px; text-align: center; }
+  body:not([data-state="idle"]) .search-tab { padding: 13px 8px 12px; }
+  .plate-state { flex: 1 0 100%; flex-direction: row; align-items: center; gap: 14px; min-height: 56px; padding: 0 12px; border-left: 0; border-top: 2px solid var(--ink); }
+  .plate-state select { flex: 1; min-width: 0; padding-block: 12px; }
+  .plate-band { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 12px; }
+  .plate-tag { width: 172px; padding: 9px 12px 8px; }
+  .plate-tag-number { font-size: 28px; }
   .vin-strip-wrap { --seg-gap: 5px; padding: 24px 10px 10px; }
   .vin-cell { height: 34px; }
   .vin-cell::before { font-size: 8px; top: -13px; }
@@ -152,10 +213,17 @@ body:not([data-state="idle"]) .hero-assist { margin-top: 12px; }
   body:not([data-state="idle"]) .hero { padding: 14px 0 16px; }
   body:not([data-state="idle"]) .vin-input-row { min-height: 0; }
   body:not([data-state="idle"]) .vin-input { font-size: 18px; }
+  /* With a report on screen the plate number and its state share one row */
+  body:not([data-state="idle"]) .plate-input { flex: 1 1 50%; }
+  body:not([data-state="idle"]) .plate-state { flex: 0 1 46%; min-width: 0; min-height: 0; border-top: 0; border-left: 2px solid var(--ink); }
+  /* Out of sight but still the select's label */
+  body:not([data-state="idle"]) .plate-state > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body:not([data-state="idle"]) .plate-state select { font-size: 16px; }
   /* On a phone the report should start right under the search box */
   body[data-state="report"] .hero-assist, body[data-state="loading"] .hero-assist { display: none; }
 }
 @media (max-width: 400px) {
+  .search-tab { font-size: 11px; letter-spacing: .05em; }
   .vin-input-row::before { display: none; }
   .vin-input { font-size: 16.5px; letter-spacing: .05em; }
 }

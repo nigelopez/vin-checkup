@@ -8,6 +8,7 @@ import { esc, icon, formatNumber, formatDate, countOf, plural, sentenceCase, rea
 import { formatVinForDisplay } from './vin.js';
 import { formatPlant, nhtsaLinks, fetchRatingVariant } from './nhtsa.js';
 import { buildSpecs, coverFacts, vehicleSubtitle, prettyCaps } from './specs.js';
+import { stateNameOf } from './us-states.js';
 
 const RECALLS_FIRST = 4;
 const COMPLAINTS_STEP = 6;
@@ -71,7 +72,7 @@ export function renderFailure(cover, { vin, kind, notes = [] }) {
 
 /* ─────────────────────────────────── Cover ──────────────────────────────────── */
 
-export function renderCover(cover, vehicle) {
+export function renderCover(cover, vehicle, { plate = null } = {}) {
   const f = vehicle.fields;
   const subtitle = vehicleSubtitle(vehicle);
   const facts = coverFacts(vehicle);
@@ -94,10 +95,11 @@ export function renderCover(cover, vehicle) {
           <span class="cover-vin-label">VIN</span>
           <span class="cover-vin-value mono" translate="no">${esc(formatVinForDisplay(vehicle.vin))}</span>
           <button class="cover-vin-btn" type="button" data-copy-vin aria-label="Copy VIN">${icon('copy')}<span>Copy</span></button>
-          <button class="cover-vin-btn" type="button" data-copy-link aria-label="Copy a link to this report">${icon('link')}<span>Share</span></button>
+          <button class="cover-vin-btn" type="button" data-copy-link aria-label="Share a link to this report">${icon('link')}<span>Share</span></button>
           ${barcodeSvg(vehicle.vin)}
         </div>
-        ${plant || maker ? `<ul class="cover-meta">
+        ${plant || maker || plate ? `<ul class="cover-meta">
+          ${plate ? `<li class="cover-meta-plate">${icon('search')}<span>Found from plate <strong translate="no">${esc(plate.plate)}</strong> · ${esc(stateNameOf(plate.state) || plate.state)}. Check this VIN against the one on the vehicle.</span></li>` : ''}
           ${plant ? `<li>${icon('pin')}<span>Built in <strong>${esc(plant)}</strong></span></li>` : ''}
           ${maker ? `<li>${icon('factory')}<span>${esc(maker)}</span></li>` : ''}
         </ul>` : ''}
