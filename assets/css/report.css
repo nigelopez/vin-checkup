@@ -90,6 +90,8 @@
   .cover-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover-fact:nth-child(n) { padding-left: 14px; border-left: 1px solid var(--ink-line); }
   .cover-fact:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+  /* Undo the three-column spans above before applying the two-column one */
+  .cover-fact:last-child:nth-child(n) { grid-column: auto; }
   .cover-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cover-fact dd { font-size: 16px; }
   .cover-vin-value { letter-spacing: .07em; }
