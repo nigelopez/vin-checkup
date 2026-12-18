@@ -13,6 +13,7 @@ import { CONFIG } from './config.js';
 import { validateVin } from './vin.js';
 import { US_STATES, stateNameOf, normalizePlate, validatePlate, resolveEndpoint, plateRequestUrl, readPlateResponse, explainPlateResult } from './plate-logic.js';
 import { $, $$, esc, icon, track, prefersReducedMotion } from './ui.js';
+import { enhanceSelect } from './picker.js';
 
 const TIMEOUT_MS = 95_000; // the provider asks callers to allow 90 s for the first lookup of a plate
 const SLOW_AFTER_MS = 6000;
@@ -215,6 +216,8 @@ export function initPlate(options = {}) {
   if (US_STATES.some(([code]) => code === saved)) select.value = saved;
   statusBox.innerHTML = DEFAULT_STATUS;
   paintTag();
+  // Our own list instead of the operating system's (touch devices keep theirs).
+  enhanceSelect(select, { popHost: select.closest('.plate-state'), labelEl: $('#plate-state-label'), showValue: true });
 
   input.addEventListener('input', onPlateInput);
   select.addEventListener('change', () => {

@@ -16,6 +16,7 @@
 
 import { CONFIG } from './config.js';
 import { $, $$, esc, icon, track, barcodeSvg, prefersReducedMotion } from './ui.js';
+import { enhanceSelect } from './picker.js';
 import {
   FIELDS, FLOW, STATES, VEHICLE_KEYS, keysOf, optionLabel, stateName, createFlow, createValidators, isEmail, daysInMonth,
   modelsFor, vehicleAnswers, sanitizeTracking, resolveClickId, resolveOffers,
@@ -347,6 +348,7 @@ const SCREENS = {
     year.addEventListener('change', () => rebuildDays());
     for (const control of [month, day, year]) control.addEventListener('change', () => control.removeAttribute('aria-invalid'));
     rebuildDays(saved.day);
+    for (const control of [month, day, year]) enhanceSelect(control);
   },
 
   name(step, body, nav) {
@@ -391,6 +393,7 @@ const SCREENS = {
     const [street, city] = $$('input', form);
     const state = $('select', form);
     state.addEventListener('change', () => state.removeAttribute('aria-invalid'));
+    enhanceSelect(state, { showValue: true });
   },
 
   email(step, body, nav) {

@@ -107,17 +107,23 @@
 /* Same ruled box as the VIN field: a black "PLATE" tab, the number, then the
    issuing state as its own form cell. */
 .plate-form .vin-input-row::before { content: "PLATE"; }
-.plate-state { flex: none; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: clamp(170px, 19vw, 230px); padding: 0 16px; border-left: 2px solid var(--ink); cursor: pointer; }
-.plate-state > span { color: var(--muted); font: 500 10.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.plate-state { flex: none; position: relative; display: flex; min-width: clamp(170px, 19vw, 230px); border-left: 2px solid var(--ink); }
+.plate-state > label { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 16px; cursor: pointer; }
+.plate-state label > span { color: var(--muted); font: 500 10.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+/* Touch devices keep the native control; elsewhere picker.js puts .pick-btn in its place */
 .plate-state select {
   width: 100%; padding: 2px 22px 2px 0; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23121311' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right center / 12px 8px;
   color: var(--ink); font: 600 17px/1.25 var(--font-body); text-overflow: ellipsis; cursor: pointer; -webkit-appearance: none; appearance: none;
 }
 .plate-state select.is-empty { color: var(--muted); font-weight: 400; }
 .plate-state select option { color: var(--ink); font-weight: 400; }
-.plate-state select:focus-visible { outline: none; }
-/* The select has no ring of its own; its whole cell takes one instead */
-.plate-state:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
+.plate-state .pick-btn { padding: 2px 0; border: 0; background: transparent; color: var(--ink); font: 600 17px/1.25 var(--font-body); }
+.plate-state select:focus-visible, .plate-state .pick-btn:focus-visible { outline: none; }
+/* The control has no ring of its own; its whole cell takes one instead */
+.plate-state:focus-within, .plate-state.is-open { outline: 3px solid var(--ink); outline-offset: -3px; }
+/* The list hangs from the cell, its sides in line with the cell's rules */
+.plate-state .pick-pop { top: 100%; left: -2px; right: -2px; min-width: 0; }
+.plate-state .pick-pop.is-up { top: auto; bottom: 100%; }
 .plate-form .vin-submit[aria-disabled="true"] { opacity: 1; cursor: progress; }
 
 .plate-band { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 30px); padding: 16px; border-top: 1px solid var(--line-strong); background: #faf9f6; }
@@ -197,8 +203,10 @@ body:not([data-state="idle"]) .hero-assist { margin-top: 12px; }
   .vin-submit { flex: 1 0 100%; min-height: 54px; border-width: 2px 0 0; }
   .search-tab { flex: 1 1 0; padding: 15px 8px 14px; text-align: center; }
   body:not([data-state="idle"]) .search-tab { padding: 13px 8px 12px; }
-  .plate-state { flex: 1 0 100%; flex-direction: row; align-items: center; gap: 14px; min-height: 56px; padding: 0 12px; border-left: 0; border-top: 2px solid var(--ink); }
-  .plate-state select { flex: 1; min-width: 0; padding-block: 12px; }
+  .plate-state { flex: 1 0 100%; min-height: 56px; border-left: 0; border-top: 2px solid var(--ink); }
+  .plate-state > label { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 0 12px; }
+  .plate-state select, .plate-state .pick-btn { flex: 1; min-width: 0; padding-block: 12px; }
+  .plate-state .pick-pop { left: -2px; right: -2px; }
   .plate-band { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 12px; }
   .plate-tag { width: 172px; padding: 9px 12px 8px; }
   .plate-tag-number { font-size: 28px; }
@@ -217,8 +225,8 @@ body:not([data-state="idle"]) .hero-assist { margin-top: 12px; }
   body:not([data-state="idle"]) .plate-input { flex: 1 1 50%; }
   body:not([data-state="idle"]) .plate-state { flex: 0 1 46%; min-width: 0; min-height: 0; border-top: 0; border-left: 2px solid var(--ink); }
   /* Out of sight but still the select's label */
-  body:not([data-state="idle"]) .plate-state > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  body:not([data-state="idle"]) .plate-state select { font-size: 16px; }
+  body:not([data-state="idle"]) .plate-state label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body:not([data-state="idle"]) .plate-state select, body:not([data-state="idle"]) .plate-state .pick-btn { font-size: 16px; }
   /* On a phone the report should start right under the search box */
   body[data-state="report"] .hero-assist, body[data-state="loading"] .hero-assist { display: none; }
 }

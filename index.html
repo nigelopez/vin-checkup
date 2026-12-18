@@ -153,10 +153,12 @@
           <input class="vin-input plate-input" id="plate-input" name="plate" type="text" inputmode="text" enterkeyhint="search"
                  placeholder="Plate number" autocapitalize="characters" autocorrect="off" spellcheck="false"
                  aria-describedby="plate-status plate-error" aria-invalid="false">
-          <label class="plate-state" for="plate-state">
-            <span>State</span>
-            <select id="plate-state" name="state" aria-describedby="plate-error" aria-invalid="false"><option value="">Select state</option></select>
-          </label>
+          <div class="plate-state">
+            <label for="plate-state">
+              <span id="plate-state-label">State</span>
+              <select id="plate-state" name="state" aria-describedby="plate-error" aria-invalid="false"><option value="">Select state</option></select>
+            </label>
+          </div>
           <button class="btn btn--gold vin-submit" type="submit">
             <span>Check plate</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
